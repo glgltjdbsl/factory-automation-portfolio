@@ -4,8 +4,6 @@
 
 Ubuntu / ROS2 Jazzy · Gazebo · RViz2 · URDF/Xacro · slam_toolbox · Navigation2
 
-로봇 모델 구성, 센서 연동, SLAM 지도 생성 및 Nav2 기반 주행 실습
-
 ## 모델링·센서 연동
 
 - URDF/Xacro 기반 차체, 바퀴, 센서 링크 및 관절 정의
@@ -48,14 +46,3 @@ Ubuntu / ROS2 Jazzy · Gazebo · RViz2 · URDF/Xacro · slam_toolbox · Navigati
 ![Nav2 RViz](../portfolio_assets/images/10_navigation_rviz.jpg)
 
 [Nav2 주행 영상](../portfolio_assets/videos/04_navigation_demo.mp4) · [Navigation 설정](../robot_sim_ws/src/my_robot_navigation/params/nav2_params.yaml) · [단일 목표 코드](../robot_sim_ws/src/my_robot_controller/my_robot_controller/nav_to_pose.py) · [경유점 코드](../robot_sim_ws/src/my_robot_controller/my_robot_controller/waypoint_navigation.py)
-
-**확인 결과:** 저장 지도 로딩, 경로 표시 및 Gazebo 주행 동작
-
-## 실행 순서
-
-| 단계 | 주요 실행 파일 |
-|---|---|
-| 로봇 시뮬레이션 및 센서 연동 | [gazebo.launch.py](../robot_sim_ws/src/my_robot_gazebo/launch/gazebo.launch.py) |
-| SLAM 지도 생성 | [mapping.launch.py](../robot_sim_ws/src/my_robot_slam/launch/mapping.launch.py) |
-| 지도 기반 Navigation | [navigation.launch.py](../robot_sim_ws/src/my_robot_navigation/launch/navigation.launch.py) |
-| 목표 지점 및 경유점 설정 | [nav_to_pose.py](../robot_sim_ws/src/my_robot_controller/my_robot_controller/nav_to_pose.py) · [waypoint_navigation.py](../robot_sim_ws/src/my_robot_controller/my_robot_controller/waypoint_navigation.py) |

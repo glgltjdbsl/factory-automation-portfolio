@@ -37,4 +37,4 @@
 | [maps](robot_sim_ws/maps/) | 저장 지도 |
 | [portfolio_assets](portfolio_assets/) | 실습 사진 및 영상 |
 
-[실행 방법](docs/ros2_navigation.md#실행-순서) · [실습 결과](docs/verification.md)
+[ROS2 실습 상세](docs/ros2_navigation.md) · [실습 결과](docs/verification.md)
