@@ -33,7 +33,7 @@
 <table>
 <tr>
 <td width="50%"><strong>SLAM 지도 생성</strong><br><img src="portfolio_assets/images/08_slam_rviz.jpg" alt="RViz SLAM mapping"><br><a href="robot_sim_ws/maps/">지도 파일</a></td>
-<td width="50%"><strong>Nav2 경로 계획</strong><br><img src="portfolio_assets/images/10_navigation_rviz.jpg" alt="RViz Nav2 path and costmap"><br><a href="portfolio_assets/videos/04_navigation_demo.mp4">주행 영상</a></td>
+<td width="50%"><strong>Nav2 경로 계획</strong><br><img src="portfolio_assets/images/10_navigation_rviz.jpg" alt="RViz Nav2 path and costmap"><br><a href="https://github.com/glgltjdbsl/factory-automation-portfolio/raw/refs/heads/main/portfolio_assets/videos/04_navigation_demo.mp4">주행 영상 다운로드 (MP4, 1분 4초)</a></td>
 </tr>
 </table>
 
