@@ -33,11 +33,21 @@
 <table>
 <tr>
 <td width="50%"><strong>SLAM 지도 생성</strong><br><img src="portfolio_assets/images/08_slam_rviz.jpg" alt="RViz SLAM mapping"><br><a href="robot_sim_ws/maps/">지도 파일</a></td>
-<td width="50%"><strong>Nav2 경로 계획</strong><br><img src="portfolio_assets/images/10_navigation_rviz.jpg" alt="RViz Nav2 path and costmap"><br><a href="https://github.com/glgltjdbsl/factory-automation-portfolio/raw/refs/heads/main/portfolio_assets/videos/04_navigation_demo.mp4">주행 영상 다운로드 (MP4, 1분 4초)</a></td>
+<td width="50%"><strong>Nav2 경로 계획</strong><br><img src="portfolio_assets/images/10_navigation_rviz.jpg" alt="RViz Nav2 path and costmap"><br><a href="robot_sim_ws/src/my_robot_navigation/params/nav2_params.yaml">Nav2 설정 파일</a></td>
 </tr>
 </table>
 
-[ROS2 실습 상세](docs/ros2_navigation.md) · [실습 결과](docs/verification.md)
+### Nav2 주행 미리보기 · 4배속
+
+<table>
+<tr><th width="50%">Gazebo · 로봇 주행</th><th width="50%">RViz · 이동 경로와 로봇 위치</th></tr>
+<tr><td colspan="2"><img src="portfolio_assets/images/nav2_navigation_preview.gif" alt="왼쪽은 Gazebo에서 주행하는 로봇, 오른쪽은 RViz에 표시된 경로와 로봇 위치" width="780"></td></tr>
+</table>
+
+[전체 주행 영상 다운로드 (MP4, 1분 4초)](https://github.com/glgltjdbsl/factory-automation-portfolio/raw/refs/heads/main/portfolio_assets/videos/04_navigation_demo.mp4)
+
+- [ROS2 실습 과정](docs/ros2_navigation.md) · 로봇 모델링, 센서 연동, 지도 생성과 경로 계획
+- [실습 결과 모음](docs/verification.md) · 단계별 화면, 주행 영상, 저장한 지도
 
 ### ROS2 소스 코드
 

@@ -9,5 +9,3 @@
 | Nav2 경로 표시 및 주행 | [RViz 경로](../portfolio_assets/images/10_navigation_rviz.jpg) · [주행 영상](../portfolio_assets/videos/04_navigation_demo.mp4) |
 
 **검증 범위:** 지도 생성·저장, 위치 추정 및 경로 표시, Gazebo 주행 동작 (경유점 도착·장애물 회피 성공률의 정량 측정 제외)
-
-**자료 출처:** ROS2 로봇 직무교육 실습 자료

@@ -35,7 +35,7 @@
 
 <table>
 <tr>
-<td width="52%"><strong>STM32 엔코더 피드백 제어 코드</strong><br><img src="../portfolio_assets/capstone/encoder_code.jpg" alt="종합설계 보고서의 실제 엔코더 제어 코드"></td>
+<td width="52%"><strong>STM32 엔코더 피드백 제어 코드</strong><br><img src="../portfolio_assets/capstone/encoder_code.jpg" alt="STM32 엔코더 피드백 제어 코드"></td>
 <td width="48%"><strong>엔코더 누적값 모니터링</strong><br><img src="../portfolio_assets/capstone/encoder_log.jpg" alt="좌우 엔코더 값 9725 및 9745 동일 표시"><br>디버깅 출력 예시: 좌우 누적값 9,725 → 9,745 counts 일치</td>
 </tr>
 </table>
@@ -52,7 +52,3 @@
 | +2° 초과 | 수축 |
 | -2° 미만 | 신장 |
 | -2° ~ +2° | 정지 (PWM 0) |
-
----
-
-**자료:** 2026년 종합설계 최종보고서 발췌 (실물 사진·제어 코드·디버깅 화면)
