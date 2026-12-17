@@ -17,14 +17,7 @@ Ubuntu / ROS2 Jazzy · Gazebo · RViz2 · URDF/Xacro · slam_toolbox · Navigati
 
 ## SLAM 지도 생성
 
-`slam_toolbox` 기반 LiDAR·Odometry 데이터 활용, 장애물 환경 지도 생성 및 PGM/YAML 형식 저장
-
-| 설정 | 값 |
-|---|---|
-| 지도 해상도 | 0.05 m/cell |
-| 센서 토픽 | /scan |
-| 좌표계 | map → odom → base_footprint |
-| 모드 | mapping |
+LiDAR·Odometry 데이터를 활용한 `slam_toolbox` 기반 지도 생성 및 PGM/YAML 저장
 
 ![SLAM mapping](../portfolio_assets/images/08_slam_rviz.jpg)
 
@@ -34,14 +27,12 @@ Ubuntu / ROS2 Jazzy · Gazebo · RViz2 · URDF/Xacro · slam_toolbox · Navigati
 
 ## Nav2 지도 기반 주행
 
-저장 지도 로딩, AMCL 기반 위치 추정, 전역·지역 Costmap 및 목표 지점 경로 표시, Gazebo 주행 확인
+저장 지도 기반 위치 추정, 경로 표시 및 Gazebo 주행 확인
 
-- 지도 및 LiDAR 기반 위치 추정: AMCL
-- 전역 경로 계획: NavFn
-- 지역 경로 추종: DWB
-- 장애물 정보: LiDAR 기반 obstacle layer와 inflation layer
-- 단일 목표: NavigateToPose
-- 복수 경유점: FollowWaypoints
+- 위치 추정: AMCL
+- 경로 계획 및 추종: NavFn · DWB
+- 장애물 정보 반영: LiDAR 기반 Costmap
+- 목표 및 경유점 설정: NavigateToPose · FollowWaypoints
 
 ![Nav2 RViz](../portfolio_assets/images/10_navigation_rviz.jpg)
 
