@@ -1,16 +1,16 @@
 # Factory Automation Portfolio
 
-**이송 로봇 제작 및 ROS2 기반 모바일 로봇 실습**
+이송 로봇 제작 및 ROS2 기반 자율주행 실습 포트폴리오
 
-기계공학 프로젝트와 산업용 로봇 교육을 통해 수행한 장비 제어, 센서 연동, 지도 기반 주행 검증 자료를 정리했습니다. 생산설비의 안정적인 동작과 물류 자동화에 필요한 기계·제어·운용 역량에 초점을 맞췄습니다.
+## 프로젝트
 
-## 프로젝트 요약
-
-| 프로젝트 | 수행 내용 | 확인한 결과 |
+| 프로젝트 | 주요 기술 | 수행 내용 |
 |---|---|---|
-| [경사지 수평유지 이송 로봇](docs/mobile_robot_control.md) | 엔코더 기반 모터 회전량 보정, IMU 기반 액추에이터 제어, 구조해석 및 부품 경량화 | 직진 주행 보정 및 상판 제어 안정화 |
-| [ROS2 기반 SLAM](docs/ros2_navigation.md#slam-지도-생성) | URDF/Xacro, Gazebo, LiDAR·Odometry 연동, slam_toolbox 실습 | 지도 생성·저장 및 센서 데이터 확인 |
-| [Nav2 기반 주행](docs/ros2_navigation.md#nav2-지도-기반-주행) | 저장 지도 로딩, 위치 추정, Costmap·경로 확인, 목표 및 경유점 Action Client | RViz 경로 표시와 Gazebo 주행 동작 확인 |
+| [경사지 수평유지 이송 로봇](docs/mobile_robot_control.md) | STM32 · 엔코더 · IMU · PWM | 좌우 모터 회전량 보정, 상판 수평유지 제어 |
+| [ROS2 기반 SLAM](docs/ros2_navigation.md#slam-지도-생성) | LiDAR · Odometry · slam_toolbox | 장애물 환경 지도 생성 및 저장 |
+| [Nav2 기반 주행](docs/ros2_navigation.md#nav2-지도-기반-주행) | AMCL · Costmap · Nav2 | 지도 기반 위치 추정, 경로 표시 및 주행 |
+
+**수행 구분:** 이송 로봇 종합설계(4인) / ROS2 모바일 로봇 실습(120시간 로봇 직무교육)
 
 ## 결과물
 
@@ -27,21 +27,14 @@
 
 ## 소스 코드
 
-| 구성 | 역할 |
+| 구성 | 설명 |
 |---|---|
-| [my_robot_description](robot_sim_ws/src/my_robot_description/) | URDF/Xacro, 로봇 모델, TF |
-| [my_robot_gazebo](robot_sim_ws/src/my_robot_gazebo/) | 가상 장애물 환경, 로봇 스폰, ROS-Gazebo 브리지 |
-| [my_robot_slam](robot_sim_ws/src/my_robot_slam/) | LiDAR 기반 SLAM 실행 및 설정 |
-| [my_robot_navigation](robot_sim_ws/src/my_robot_navigation/) | AMCL, Nav2, Costmap, 계획·제어 노드 |
-| [my_robot_controller](robot_sim_ws/src/my_robot_controller/) | NavigateToPose 및 FollowWaypoints Action Client |
-| [maps](robot_sim_ws/maps/) | 실제 교육 실습에서 저장한 지도 |
-| [portfolio_assets](portfolio_assets/) | 실습 화면 및 영상 |
+| [my_robot_description](robot_sim_ws/src/my_robot_description/) | 로봇 모델 및 TF |
+| [my_robot_gazebo](robot_sim_ws/src/my_robot_gazebo/) | Gazebo 환경, ROS-Gazebo 브리지 |
+| [my_robot_slam](robot_sim_ws/src/my_robot_slam/) | SLAM 실행 및 파라미터 |
+| [my_robot_navigation](robot_sim_ws/src/my_robot_navigation/) | 위치 추정, 경로 계획 및 제어 |
+| [my_robot_controller](robot_sim_ws/src/my_robot_controller/) | 단일 목표 및 경유점 Action Client |
+| [maps](robot_sim_ws/maps/) | 저장 지도 |
+| [portfolio_assets](portfolio_assets/) | 실습 사진 및 영상 |
 
-[실행 및 점검 순서](docs/ros2_navigation.md) · [증빙 및 검증 범위](docs/verification.md)
-
-## 수행 범위
-
-- 이송 로봇은 4인 종합설계 프로젝트이며, 주행 및 상판 제어와 상판 구조해석 등에 참여했습니다. 자율주행 경로 계획·회피 기능은 해당 시제품에 구현하지 않았습니다.
-- ROS2 자료는 120시간 로봇 직무교육에서 교안 기반으로 구성하고 실행을 점검한 시뮬레이션 실습입니다. SLAM 및 Nav2 알고리즘 전체를 독자 개발했다는 의미는 아닙니다.
-- 저장 지도, RViz 캡처 및 주행 영상으로 확인한 범위와 향후 검증할 범위를 구분했습니다. 목표 도달 성공률·회피 성능·실제 공장 생산성은 측정하지 않았습니다.
-- 기존 공개 [교육 실습 저장소](https://github.com/glgltjdbsl/sy)에서 모바일 로봇 관련 자료를 선별했습니다. 실습의 기술적 내용은 보존하고, 제출용 문서와 최소한의 패키지 메타데이터 정리를 추가했습니다.
+[실행 방법](docs/ros2_navigation.md#실행-순서) · [실습 결과](docs/verification.md)

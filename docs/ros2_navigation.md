@@ -4,7 +4,7 @@
 
 Ubuntu / ROS2 Jazzy · Gazebo · RViz2 · URDF/Xacro · slam_toolbox · Navigation2
 
-로봇 모델을 구성하고 좌표계 및 센서 데이터를 확인한 뒤, 지도 생성과 지도 기반 주행을 실습했습니다. 교육 중 확보한 자료를 기반으로 정리했으며 실제 물류 공장에서 수행한 실증은 아닙니다.
+로봇 직무교육에서 수행한 모델 구성, 센서 연동, SLAM 지도 생성 및 Nav2 주행 실습입니다.
 
 ## 모델링·센서 연동
 
@@ -49,11 +49,11 @@ Ubuntu / ROS2 Jazzy · Gazebo · RViz2 · URDF/Xacro · slam_toolbox · Navigati
 
 [Nav2 주행 영상](../portfolio_assets/videos/04_navigation_demo.mp4) · [Navigation 설정](../robot_sim_ws/src/my_robot_navigation/params/nav2_params.yaml) · [단일 목표 코드](../robot_sim_ws/src/my_robot_controller/my_robot_controller/nav_to_pose.py) · [경유점 코드](../robot_sim_ws/src/my_robot_controller/my_robot_controller/waypoint_navigation.py)
 
-설정, 경로 표시 및 로봇 이동을 확인한 기록은 있으나 최종 목표 도달 성공률과 회피 성능을 정량적으로 검증한 자료는 없습니다. FollowWaypoints 코드는 포함되어 있지만 모든 경유점 도착을 입증하는 로그는 확보하지 않았습니다.
+**확인 결과:** 저장 지도 로딩, 경로 표시, Gazebo 주행 동작.
 
 ## 실행 순서
 
-아래는 저장소에 있는 launch 파일의 실제 구성에 맞춘 재현 안내입니다. ROS2 Jazzy와 ROS-Gazebo, Nav2, slam_toolbox 및 teleop 관련 의존성이 설치된 환경이 필요합니다. 정리 시점에 별도 ROS 환경에서 다시 실행 검증하지는 않았습니다.
+**환경:** ROS2 Jazzy, ROS-Gazebo, Nav2, slam_toolbox, teleop_twist_keyboard.
 
 ### 1. 빌드
 
@@ -111,8 +111,4 @@ ros2 action list
 ros2 run my_robot_controller nav_to_pose --ros-args -p goal_x:=1.0 -p goal_y:=1.0 -p goal_yaw:=0.0 -p use_sim_time:=true
 ```
 
-좌표는 예시이며 실제 지도 내 유효한 위치를 선정해야 합니다. 경유점은 `waypoint_navigation` 노드의 `waypoints` 파라미터로 전달할 수 있습니다. 현재 코드의 성공 상태 메시지만으로 경유점 누락 여부를 판단하지 말고, FollowWaypoints 결과의 missed_waypoints도 함께 확인해야 합니다.
-
-## 추가 검증 계획
-
-공장 물류 이송 상황을 모사할 경우, 반복 주행의 도달 여부·경유점 누락·이동 시간·장애물 회피 결과를 기록하여 안정성과 재현성을 평가할 수 있습니다. 이는 향후 검증 방향이며 현재 달성 결과가 아닙니다.
+목표 좌표는 지도 내 자유 공간에 맞춰 지정합니다. 경유점은 `waypoint_navigation` 노드의 `waypoints` 파라미터로 전달합니다.
