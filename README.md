@@ -46,8 +46,7 @@
 
 [전체 주행 영상 다운로드 (MP4, 1분 4초)](https://github.com/glgltjdbsl/factory-automation-portfolio/raw/refs/heads/main/portfolio_assets/videos/04_navigation_demo.mp4)
 
-- [ROS2 실습 과정](docs/ros2_navigation.md) · 로봇 모델링, 센서 연동, 지도 생성과 경로 계획
-- [실습 결과 모음](docs/verification.md) · 단계별 화면, 주행 영상, 저장한 지도
+[ROS2 실습 과정 및 결과 보기](docs/ros2_navigation.md)
 
 ### ROS2 소스 코드
 
