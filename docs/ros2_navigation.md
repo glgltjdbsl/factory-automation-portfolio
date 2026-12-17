@@ -4,14 +4,14 @@
 
 Ubuntu / ROS2 Jazzy · Gazebo · RViz2 · URDF/Xacro · slam_toolbox · Navigation2
 
-로봇 직무교육에서 수행한 모델 구성, 센서 연동, SLAM 지도 생성 및 Nav2 주행 실습입니다.
+로봇 모델 구성, 센서 연동, SLAM 지도 생성 및 Nav2 기반 주행 실습
 
 ## 모델링·센서 연동
 
-- URDF/Xacro에서 차체, 바퀴, 센서 링크 및 관절을 정의.
-- Gazebo 가상 장애물 환경에 로봇을 배치하고 키보드 구동 동작 확인.
-- ROS-Gazebo 브리지로 `/scan`, `/odom`, `/cmd_vel`, `/tf`, 카메라 토픽 연동.
-- RViz에서 TF 연결, LiDAR 스캔과 카메라 데이터 확인.
+- URDF/Xacro 기반 차체, 바퀴, 센서 링크 및 관절 정의
+- Gazebo 장애물 환경 내 로봇 배치 및 키보드 주행 확인
+- ROS-Gazebo 브리지 기반 `/scan`, `/odom`, `/cmd_vel`, `/tf`, 카메라 토픽 연동
+- RViz 기반 TF 연결, LiDAR 스캔 및 카메라 데이터 확인
 
 ![TF tree](../portfolio_assets/images/05_tf_tree.jpg)
 
@@ -19,7 +19,7 @@ Ubuntu / ROS2 Jazzy · Gazebo · RViz2 · URDF/Xacro · slam_toolbox · Navigati
 
 ## SLAM 지도 생성
 
-`slam_toolbox`를 통해 LiDAR 및 Odometry 기반의 장애물 환경 지도를 생성하고 PGM/YAML 형식으로 저장했습니다.
+`slam_toolbox` 기반 LiDAR·Odometry 데이터 활용, 장애물 환경 지도 생성 및 PGM/YAML 형식 저장
 
 | 설정 | 값 |
 |---|---|
@@ -36,7 +36,7 @@ Ubuntu / ROS2 Jazzy · Gazebo · RViz2 · URDF/Xacro · slam_toolbox · Navigati
 
 ## Nav2 지도 기반 주행
 
-저장된 지도를 불러온 뒤 AMCL 기반 위치 추정, 전역·지역 Costmap, 목표 지점에 대한 경로 표시 및 Gazebo 주행을 확인했습니다.
+저장 지도 로딩, AMCL 기반 위치 추정, 전역·지역 Costmap 및 목표 지점 경로 표시, Gazebo 주행 확인
 
 - 지도 및 LiDAR 기반 위치 추정: AMCL
 - 전역 경로 계획: NavFn
@@ -49,66 +49,13 @@ Ubuntu / ROS2 Jazzy · Gazebo · RViz2 · URDF/Xacro · slam_toolbox · Navigati
 
 [Nav2 주행 영상](../portfolio_assets/videos/04_navigation_demo.mp4) · [Navigation 설정](../robot_sim_ws/src/my_robot_navigation/params/nav2_params.yaml) · [단일 목표 코드](../robot_sim_ws/src/my_robot_controller/my_robot_controller/nav_to_pose.py) · [경유점 코드](../robot_sim_ws/src/my_robot_controller/my_robot_controller/waypoint_navigation.py)
 
-**확인 결과:** 저장 지도 로딩, 경로 표시, Gazebo 주행 동작.
+**확인 결과:** 저장 지도 로딩, 경로 표시 및 Gazebo 주행 동작
 
 ## 실행 순서
 
-**환경:** ROS2 Jazzy, ROS-Gazebo, Nav2, slam_toolbox, teleop_twist_keyboard.
-
-### 1. 빌드
-
-```bash
-cd robot_sim_ws
-source /opt/ros/jazzy/setup.bash
-rosdep install --from-paths src --ignore-src -y
-colcon build --symlink-install
-source install/setup.bash
-```
-
-새 터미널에서도 ROS 환경과 워크스페이스를 source합니다.
-
-### 2. Gazebo 및 센서 연동
-
-```bash
-ros2 launch my_robot_gazebo gazebo.launch.py
-```
-
-```bash
-ros2 topic list
-ros2 topic echo /scan --once
-ros2 run tf2_ros tf2_echo odom base_footprint
-```
-
-### 3. SLAM 실습
-
-서로 다른 터미널에서 실행합니다.
-
-```bash
-ros2 launch my_robot_slam mapping.launch.py
-ros2 launch my_robot_slam mapping_rviz.launch.xml
-ros2 run teleop_twist_keyboard teleop_twist_keyboard
-```
-
-생성된 지도를 새 이름으로 저장할 수 있습니다.
-
-```bash
-ros2 run nav2_map_server map_saver_cli -f "$PWD/maps/new_map"
-```
-
-### 4. 지도 기반 Navigation
-
-SLAM 노드를 종료한 후 Gazebo를 유지한 상태에서 저장된 지도를 사용합니다.
-
-```bash
-ros2 launch my_robot_navigation navigation.launch.py map:="$PWD/maps/my_map.yaml"
-ros2 launch my_robot_navigation navigation_rviz.launch.xml
-```
-
-RViz에서 위치 추정을 확인하고 초기 자세를 필요한 경우 설정한 뒤, 장애물과 지도 내 자유 공간을 확인하여 목표를 지정합니다.
-
-```bash
-ros2 action list
-ros2 run my_robot_controller nav_to_pose --ros-args -p goal_x:=1.0 -p goal_y:=1.0 -p goal_yaw:=0.0 -p use_sim_time:=true
-```
-
-목표 좌표는 지도 내 자유 공간에 맞춰 지정합니다. 경유점은 `waypoint_navigation` 노드의 `waypoints` 파라미터로 전달합니다.
+| 단계 | 주요 실행 파일 |
+|---|---|
+| 로봇 시뮬레이션 및 센서 연동 | [gazebo.launch.py](../robot_sim_ws/src/my_robot_gazebo/launch/gazebo.launch.py) |
+| SLAM 지도 생성 | [mapping.launch.py](../robot_sim_ws/src/my_robot_slam/launch/mapping.launch.py) |
+| 지도 기반 Navigation | [navigation.launch.py](../robot_sim_ws/src/my_robot_navigation/launch/navigation.launch.py) |
+| 목표 지점 및 경유점 설정 | [nav_to_pose.py](../robot_sim_ws/src/my_robot_controller/my_robot_controller/nav_to_pose.py) · [waypoint_navigation.py](../robot_sim_ws/src/my_robot_controller/my_robot_controller/waypoint_navigation.py) |
