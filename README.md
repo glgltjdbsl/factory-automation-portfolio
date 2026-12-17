@@ -1,40 +1,48 @@
 # Factory Automation Portfolio
 
-이송 로봇 제작 및 ROS2 기반 자율주행 실습 포트폴리오
+이송 로봇 제작·제어 개선 및 ROS2 기반 자율주행 실습
 
-## 프로젝트
+## 1. 경사지 수평유지 이송 로봇
 
-| 프로젝트 | 주요 기술 | 수행 내용 |
-|---|---|---|
-| [경사지 수평유지 이송 로봇](docs/mobile_robot_control.md) | STM32 · 엔코더 · IMU · PWM | 좌우 모터 회전량 보정, 상판 수평유지 제어 |
-| [ROS2 기반 SLAM](docs/ros2_navigation.md#slam-지도-생성) | LiDAR · Odometry · slam_toolbox | 장애물 환경 지도 생성 및 저장 |
-| [Nav2 기반 주행](docs/ros2_navigation.md#nav2-지도-기반-주행) | AMCL · Costmap · Nav2 | 지도 기반 위치 추정, 경로 표시 및 주행 |
+**종합설계 | 4인 팀 · 15주**
 
-**수행 구분:** 이송 로봇 종합설계(4인) / ROS2 모바일 로봇 실습(120시간 로봇 직무교육)
+경사로 및 단차 환경에서 적재물의 수평을 유지하는 무한궤도 이송 로봇 제작
 
-## 결과물
+<img src="portfolio_assets/capstone/robot.jpg" alt="경사지 수평유지 이송 로봇 실물" width="780">
+
+| 담당 업무 | 주요 성과 |
+|---|---|
+| 엔코더 기반 구동 모터 제어 | 좌우 회전량 편차 분석 및 PWM 피드백 보정 |
+| IMU 기반 상판 수평유지 제어 | 센서 노이즈에 의한 액추에이터 반복 동작 감소 |
+| 주행 시험 | 직진 주행 및 15° 이상 경사로 등판 확인 |
+
+**주요 제어 기술:** STM32 · Encoder · PWM · IMU · UART · Raspberry Pi
+
+[제어 로직 및 성능 검증 상세](docs/mobile_robot_control.md)
+
+## 2. ROS2 기반 모바일 로봇 자율주행 실습
+
+**로봇 직무교육(120시간) 중 모바일 로봇 시뮬레이션 실습**
+
+| 수행 내용 | 주요 기술 |
+|---|---|
+| 로봇 모델링 및 센서 연동 | URDF/Xacro · Gazebo · LiDAR · TF · Odometry |
+| SLAM 지도 생성 | slam_toolbox |
+| 지도 기반 위치 추정·경로 계획 및 주행 | AMCL · Nav2 · Costmap |
 
 <table>
 <tr>
-<td width="50%"><strong>SLAM 지도 생성</strong><br><img src="portfolio_assets/images/08_slam_rviz.jpg" alt="RViz SLAM mapping"><br><a href="robot_sim_ws/maps/my_map.yaml">저장 지도 YAML</a> · <a href="robot_sim_ws/maps/my_map.pgm">PGM 파일</a></td>
-<td width="50%"><strong>Nav2 경로 계획</strong><br><img src="portfolio_assets/images/10_navigation_rviz.jpg" alt="RViz Nav2 path and costmap"><br><a href="portfolio_assets/videos/04_navigation_demo.mp4">주행 영상</a> · <a href="robot_sim_ws/src/my_robot_navigation/">Navigation 구성</a></td>
-</tr>
-<tr>
-<td><strong>LiDAR 데이터 연동</strong><br><img src="portfolio_assets/images/06_lidar_rviz.jpg" alt="RViz LiDAR observation"><br><a href="portfolio_assets/videos/02_lidar_teleop.mp4">센서 확인 영상</a></td>
-<td><strong>Gazebo 장애물 환경</strong><br><img src="portfolio_assets/images/03_gazebo_environment.jpg" alt="Gazebo obstacle environment"><br><a href="robot_sim_ws/src/my_robot_gazebo/">환경 및 ROS-Gazebo 연동</a></td>
+<td width="50%"><strong>SLAM 지도 생성</strong><br><img src="portfolio_assets/images/08_slam_rviz.jpg" alt="RViz SLAM mapping"><br><a href="robot_sim_ws/maps/">지도 파일</a></td>
+<td width="50%"><strong>Nav2 경로 계획</strong><br><img src="portfolio_assets/images/10_navigation_rviz.jpg" alt="RViz Nav2 path and costmap"><br><a href="portfolio_assets/videos/04_navigation_demo.mp4">주행 영상</a></td>
 </tr>
 </table>
 
-## 소스 코드
-
-| 구성 | 설명 |
-|---|---|
-| [my_robot_description](robot_sim_ws/src/my_robot_description/) | 로봇 모델 및 TF |
-| [my_robot_gazebo](robot_sim_ws/src/my_robot_gazebo/) | Gazebo 환경, ROS-Gazebo 브리지 |
-| [my_robot_slam](robot_sim_ws/src/my_robot_slam/) | SLAM 실행 및 파라미터 |
-| [my_robot_navigation](robot_sim_ws/src/my_robot_navigation/) | 위치 추정, 경로 계획 및 제어 |
-| [my_robot_controller](robot_sim_ws/src/my_robot_controller/) | 단일 목표 및 경유점 Action Client |
-| [maps](robot_sim_ws/maps/) | 저장 지도 |
-| [portfolio_assets](portfolio_assets/) | 실습 사진 및 영상 |
-
 [ROS2 실습 상세](docs/ros2_navigation.md) · [실습 결과](docs/verification.md)
+
+### ROS2 소스 코드
+
+- [로봇 모델 및 TF](robot_sim_ws/src/my_robot_description/)
+- [시뮬레이션 환경 및 ROS-Gazebo 브리지](robot_sim_ws/src/my_robot_gazebo/)
+- [SLAM](robot_sim_ws/src/my_robot_slam/)
+- [Navigation](robot_sim_ws/src/my_robot_navigation/)
+- [목표 지점 및 경유점 Action Client](robot_sim_ws/src/my_robot_controller/)
